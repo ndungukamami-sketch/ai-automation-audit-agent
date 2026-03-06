@@ -1,0 +1,231 @@
+================================================================================
+ACMECORP — STANDARD OPERATING PROCEDURES
+Sales & Client Onboarding Process
+Version 3.2 | Last Updated: January 2024
+================================================================================
+
+OVERVIEW
+--------
+This document outlines the current processes for AcmeCorp's sales pipeline
+management and new client onboarding. AcmeCorp is a 15-person B2B SaaS company
+selling project management software to mid-market companies.
+
+Tools Used: HubSpot CRM, Slack, Google Sheets, Gmail, Google Drive, Notion,
+Calendly, Zoom, Stripe.
+
+================================================================================
+SECTION 1: INBOUND LEAD HANDLING
+================================================================================
+
+1.1 Lead Form Submissions
+--------------------------
+When a prospect fills out the contact form on our website:
+
+1. The SDR (Sales Development Rep) receives a notification email from our
+   website provider (WordPress/Gravity Forms).
+
+2. The SDR manually logs into HubSpot and creates a new contact record.
+   This involves copying the lead's name, email, company name, and phone
+   number from the email notification into the HubSpot form fields.
+   This typically takes 10-15 minutes per lead.
+
+3. The SDR then manually opens Google Sheets (our "Sales Pipeline Tracker")
+   and adds a new row with the lead information, deal stage (set to
+   "New Lead"), date received, and assigned rep.
+
+4. The SDR manually sends a Slack message to the #new-leads channel to
+   inform the team: "New lead from [Company Name] - [Name] - [Email]"
+
+5. The SDR then writes and sends a personalized welcome email from Gmail
+   to the prospect, typically using a template they copy-paste from a
+   Notion doc and manually edit each time.
+
+6. A follow-up reminder is manually created in HubSpot Tasks, set for
+   2 business days later.
+
+NOTE: On busy days when the SDR is in back-to-back calls, these manual
+steps sometimes happen hours after the form submission, or occasionally
+fall through the cracks entirely. We've lost at least 3 qualified leads
+this quarter due to slow response.
+
+Frequency: We receive approximately 20-30 new form submissions per week.
+Estimated time per lead: 20-25 minutes manual work.
+Total manual time: ~8 hours per week just for lead entry.
+
+================================================================================
+SECTION 2: SALES CALL POST-PROCESSING
+================================================================================
+
+2.1 After Every Discovery Call
+--------------------------------
+After completing a discovery call with a prospect, the sales rep must:
+
+1. Write up call notes manually in Notion (the notes doc format is not
+   standardized, so each rep does this differently).
+
+2. Open HubSpot and update the deal stage, add notes, update the
+   "Last Contacted" date, and add any action items.
+
+3. Open Google Sheets and update the row for that deal with the new
+   stage, next action, and estimated close date.
+
+4. Send a follow-up email to the prospect summarizing the call —
+   this is written from scratch each time (there is no template).
+
+5. Send a Slack message to the sales manager with a brief update
+   on the call outcome.
+
+6. If the deal moves to "Proposal Stage", the rep must manually:
+   - Create a folder in Google Drive for the prospect
+   - Copy the proposal template from a shared folder
+   - Fill in the company name, date, and relevant package details
+   - Share the folder link back via Slack to the manager for review
+
+This post-call process takes 30-45 minutes per call.
+Reps average 5-6 discovery calls per week.
+Total time: ~3-4 hours of administrative work per rep per week.
+
+================================================================================
+SECTION 3: DEAL CLOSE & CLIENT ONBOARDING
+================================================================================
+
+3.1 When a Deal is Closed Won
+-------------------------------
+When a prospect verbally confirms they want to move forward:
+
+1. The sales rep updates HubSpot deal stage to "Closed Won" manually.
+
+2. The rep emails an invoice manually using a template in Gmail.
+
+3. The rep sends the Stripe payment link (copied from the Stripe
+   dashboard) to the client via email.
+
+4. The rep manually notifies the following people via separate
+   Slack messages:
+   - The CEO ("Deal closed with [Company]!")
+   - The Customer Success team (#customer-success channel)
+   - The Finance team (#finance channel)
+   - Their sales manager
+
+5. The rep then creates a new entry in the "Clients" Google Sheet
+   manually, copying the company name, deal value, start date,
+   and assigned CS rep from HubSpot.
+
+6. The operations team manually creates a new client folder in
+   Google Drive with the following sub-folders:
+   - /Contracts
+   - /Onboarding Materials
+   - /Meeting Notes
+   - /Invoices
+
+This process takes approximately 45 minutes per closed deal.
+We close approximately 4-6 deals per month.
+
+3.2 Client Onboarding Sequence
+--------------------------------
+Once payment is received (manually confirmed by checking Stripe):
+
+Step 1: Operations manually sends the "Welcome to AcmeCorp" email.
+        (This is a long email written from scratch each time.)
+
+Step 2: Operations creates a Notion onboarding project page manually,
+        copying from the onboarding template and updating client details.
+
+Step 3: A kickoff meeting is scheduled by manually emailing the client
+        available times (we don't use Calendly for this — we should).
+
+Step 4: The assigned Customer Success Manager is notified via Slack.
+
+Step 5: The client is manually added to our customer newsletter in
+        Mailchimp (another copy-paste task).
+
+Step 6: The operations team manually prepares a "Welcome Pack" PDF
+        by editing a Word document template and exporting to PDF.
+
+Step 7: The client's details are manually entered into our billing
+        system (separate from Stripe) for monthly reporting.
+
+Step 8: The CS team manually creates a 90-day check-in schedule in
+        Google Calendar with reminders.
+
+This 8-step process takes approximately 2-3 hours per new client.
+Currently all done by the operations team of 2 people.
+
+================================================================================
+SECTION 4: WEEKLY REPORTING
+================================================================================
+
+4.1 Monday Morning Sales Report
+---------------------------------
+Every Monday morning, the sales manager:
+
+1. Manually pulls deal data from HubSpot by filtering and exporting to CSV.
+2. Opens the CSV in Excel and cleans the data (removes test contacts, etc.).
+3. Copies key metrics into a Google Sheets dashboard.
+4. Calculates week-over-week changes manually using formulas.
+5. Takes screenshots of the charts.
+6. Pastes the screenshots into a Google Slides deck.
+7. Writes a summary paragraph.
+8. Emails the deck to the leadership team.
+
+This report takes 2-3 hours every Monday morning.
+
+4.2 Monthly Client Health Report
+----------------------------------
+At the end of each month, the CS team:
+
+1. Manually reviews each client's account in HubSpot.
+2. Pulls usage data from our product database (requires SQL query from
+   the engineering team — this creates a bottleneck each month).
+3. Manually updates a Google Sheets health tracker with NPS scores,
+   usage metrics, and support ticket counts.
+4. Writes individual client summaries in Notion.
+5. Sends a health report email to each client manually.
+
+This takes approximately 1.5 days of work per month, split between
+the CS team and the engineering team (for data extraction).
+
+================================================================================
+SECTION 5: SUPPORT & ESCALATIONS
+================================================================================
+
+5.1 Customer Support Ticket Handling
+--------------------------------------
+Support tickets come in via:
+- Email to support@acmecorp.com
+- In-app chat (Intercom)
+- Occasional Slack messages from clients who have our Slack Connect
+
+Process:
+1. Support rep checks email, Intercom, and Slack separately each morning.
+2. For each ticket, they manually log it in our shared Google Sheet
+   "Support Log" (we don't have a proper ticketing system).
+3. If a ticket is urgent, they manually send a Slack message to the
+   engineering channel.
+4. Resolution is communicated to the client via email reply.
+5. The ticket is manually marked as "Resolved" in the Google Sheet.
+6. Weekly, someone manually counts resolved vs open tickets and
+   adds the numbers to the Monday report (see Section 4.1).
+
+We receive approximately 15-25 support tickets per week.
+
+================================================================================
+SECTION 6: KNOWN INEFFICIENCIES & TEAM FEEDBACK
+================================================================================
+
+From our Q4 retrospective, the team identified these recurring pain points:
+
+1. "I spend 20% of my day doing data entry between systems" — SDR
+2. "We always find out about closed deals via Slack — there should be
+   an automatic celebration/notification" — CS Team
+3. "The Monday report takes half my day — there must be a better way" — Sales Manager
+4. "I've accidentally forgotten to add clients to Mailchimp twice this year" — Operations
+5. "Leads go cold because we don't respond fast enough on high-volume days" — SDR Manager
+6. "Creating the client folder structure every time is so repetitive" — Operations
+7. "We enter the same client data in at least 4 different places" — Operations
+8. "The monthly health report SQL request is a constant source of friction
+   with engineering" — CS Lead
+
+================================================================================
+END OF DOCUMENT
+================================================================================
